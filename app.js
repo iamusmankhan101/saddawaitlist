@@ -8,24 +8,20 @@ function initRadioGroups() {
 
   radioOptions.forEach(option => {
     option.addEventListener('click', () => {
-      const input = option.querySelector('input[type="radio"]');
+      const input = option.querySelector('input[type="checkbox"]');
       if (!input) return;
 
-      // Deselect all siblings in the same group
-      const groupName = input.name;
-      document.querySelectorAll(`input[name="${groupName}"]`).forEach(sibling => {
-        sibling.closest('.radio-option')?.classList.remove('selected');
-      });
+      // Toggle this option
+      input.checked = !input.checked;
+      option.classList.toggle('selected', input.checked);
 
-      // Select this one
-      input.checked = true;
-      option.classList.add('selected');
-
-      // Clear error
+      // Clear error if at least one is selected in this group
       const fieldGroup = option.closest('.field-group');
       if (fieldGroup) {
+        const groupName = input.name;
+        const anyChecked = fieldGroup.querySelectorAll(`input[name="${groupName}"]:checked`).length > 0;
         const err = fieldGroup.querySelector('.field-error');
-        if (err) err.classList.remove('visible');
+        if (anyChecked && err) err.classList.remove('visible');
       }
     });
   });
@@ -46,20 +42,20 @@ function initForm() {
 
     let valid = true;
 
-    // Validate notification time
-    const timeSelected = form.querySelector('input[name="notify_time"]:checked');
+    // Validate notification time (at least one checked)
+    const timesSelected = form.querySelectorAll('input[name="notify_time"]:checked');
     const errTime = document.getElementById('err-time');
-    if (!timeSelected) {
+    if (timesSelected.length === 0) {
       errTime?.classList.add('visible');
       valid = false;
     } else {
       errTime?.classList.remove('visible');
     }
 
-    // Validate story type
-    const storySelected = form.querySelector('input[name="story_type"]:checked');
+    // Validate story type (at least one checked)
+    const storiesSelected = form.querySelectorAll('input[name="story_type"]:checked');
     const errStory = document.getElementById('err-story');
-    if (!storySelected) {
+    if (storiesSelected.length === 0) {
       errStory?.classList.add('visible');
       valid = false;
     } else {
@@ -108,8 +104,8 @@ function initForm() {
         const urlParams = new URLSearchParams();
         urlParams.append('name', nameVal);
         urlParams.append('email', emailVal);
-        urlParams.append('notify_time', timeSelected.value);
-        urlParams.append('story_type', storySelected.value);
+        urlParams.append('notify_time', Array.from(timesSelected).map(i => i.value).join(', '));
+        urlParams.append('story_type', Array.from(storiesSelected).map(i => i.value).join(', '));
         urlParams.append('timestamp', new Date().toLocaleString());
 
         // We use mode: 'no-cors' to avoid cross-origin issues with Google Scripts

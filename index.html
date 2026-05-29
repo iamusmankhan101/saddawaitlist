@@ -144,11 +144,11 @@
           <div class="field-group" id="field-time">
             <label class="field-label">
               <span class="field-num">01</span>
-              When should we send your daily audio notification?
+              When should we send your daily audio notification? <span style="font-weight: 400; color: var(--text-muted); font-size: 0.85em;">(select all that apply)</span>
             </label>
             <div class="radio-grid">
               <label class="radio-option" id="opt-fajr">
-                <input type="radio" name="notify_time" value="fajr" required />
+                <input type="checkbox" name="notify_time" value="fajr" required />
                 <div class="radio-visual">
                   <span class="radio-emoji">🌙</span>
                   <span class="radio-label">Early Morning</span>
@@ -157,7 +157,7 @@
                 <div class="radio-check">✓</div>
               </label>
               <label class="radio-option" id="opt-morning">
-                <input type="radio" name="notify_time" value="mid_morning" />
+                <input type="checkbox" name="notify_time" value="mid_morning" />
                 <div class="radio-visual">
                   <span class="radio-emoji">☀️</span>
                   <span class="radio-label">Mid-Morning</span>
@@ -166,7 +166,7 @@
                 <div class="radio-check">✓</div>
               </label>
               <label class="radio-option" id="opt-evening">
-                <input type="radio" name="notify_time" value="evening" />
+                <input type="checkbox" name="notify_time" value="evening" />
                 <div class="radio-visual">
                   <span class="radio-emoji">🌆</span>
                   <span class="radio-label">Evening</span>
@@ -175,18 +175,18 @@
                 <div class="radio-check">✓</div>
               </label>
             </div>
-            <div class="field-error" id="err-time">Please select a notification time.</div>
+            <div class="field-error" id="err-time">Please select at least one notification time.</div>
           </div>
 
           <!-- Field 2: Story Type -->
           <div class="field-group" id="field-story">
             <label class="field-label">
               <span class="field-num">02</span>
-              Which stories do you want to listen to first?
+              Which stories do you want to listen to first? <span style="font-weight: 400; color: var(--text-muted); font-size: 0.85em;">(select all that apply)</span>
             </label>
             <div class="radio-grid">
               <label class="radio-option" id="opt-prophets">
-                <input type="radio" name="story_type" value="prophets" required />
+                <input type="checkbox" name="story_type" value="prophets" required />
                 <div class="radio-visual">
                   <span class="radio-emoji">✨</span>
                   <span class="radio-label">Stories of the Prophets</span>
@@ -195,7 +195,7 @@
                 <div class="radio-check">✓</div>
               </label>
               <label class="radio-option" id="opt-seerah">
-                <input type="radio" name="story_type" value="seerah" />
+                <input type="checkbox" name="story_type" value="seerah" />
                 <div class="radio-visual">
                   <span class="radio-emoji">🌹</span>
                   <span class="radio-label">Life of the Prophet ﷺ</span>
@@ -204,7 +204,7 @@
                 <div class="radio-check">✓</div>
               </label>
               <label class="radio-option" id="opt-sahabah">
-                <input type="radio" name="story_type" value="sahabah" />
+                <input type="checkbox" name="story_type" value="sahabah" />
                 <div class="radio-visual">
                   <span class="radio-emoji">⚔️</span>
                   <span class="radio-label">Lives of the Companions</span>
@@ -213,7 +213,7 @@
                 <div class="radio-check">✓</div>
               </label>
             </div>
-            <div class="field-error" id="err-story">Please select a story type.</div>
+            <div class="field-error" id="err-story">Please select at least one story type.</div>
           </div>
 
           <!-- Field 3: Name -->
