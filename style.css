@@ -901,11 +901,439 @@ main, #thank-you-page {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ─── Responsive ─── */
-@media (max-width: 600px) {
-  .form-card { padding: 28px 20px; border-radius: var(--radius-lg); }
-  .share-buttons { flex-direction: column; }
-  .share-btn { justify-content: center; }
-  .ty-container { padding-top: 80px; }
-  .radio-option { flex-wrap: wrap; }
+/* ═══════════════════════════════════════════
+   RESPONSIVE — TABLETS (≤ 768px)
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav { padding: 14px 18px; }
+
+  .hero {
+    min-height: auto;
+    padding: 110px 20px 50px;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    margin-bottom: 22px;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .phone {
+    width: 190px;
+    border-radius: 30px;
+    padding: 16px 14px;
+  }
+
+  .phone-app-icon {
+    width: 42px; height: 42px;
+    font-size: 20px;
+    border-radius: 12px;
+  }
+
+  .values { padding: 0 20px 60px; }
+
+  .values-inner {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .value-card {
+    padding: 22px 20px;
+  }
+
+  .arabic-divider {
+    gap: 14px;
+    margin-bottom: 60px;
+    padding: 0 20px;
+  }
+
+  .arabic-text {
+    font-size: 1.15rem;
+  }
+
+  .form-section {
+    padding: 0 16px 60px;
+  }
+
+  .form-card {
+    padding: 32px 22px;
+    border-radius: var(--radius-lg);
+  }
+
+  .form-header { margin-bottom: 32px; }
+
+  .form-title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .field-label {
+    font-size: 0.93rem;
+    gap: 10px;
+  }
+
+  .radio-option {
+    padding: 12px 14px;
+  }
+
+  .radio-visual {
+    gap: 10px;
+  }
+
+  .radio-label { font-size: 0.9rem; }
+  .radio-sub   { font-size: 0.74rem; }
+
+  .cta-btn {
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+
+  /* Thank You page */
+  #thank-you-page {
+    padding: 110px 20px 60px;
+  }
+
+  .ty-icon-ring {
+    width: 80px; height: 80px;
+    margin-bottom: 20px;
+  }
+
+  .ty-icon { font-size: 32px; }
+
+  .ty-headline {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+  }
+
+  .ty-body {
+    font-size: 0.93rem;
+    margin-bottom: 28px;
+  }
+
+  .share-section {
+    padding: 28px 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .share-buttons {
+    flex-direction: column;
+  }
+
+  .share-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .ty-arabic {
+    font-size: 1.4rem;
+  }
+
+  .ty-arabic-trans {
+    font-size: 0.78rem;
+  }
+
+  /* Reduce orb sizes on tablet */
+  .orb-1 { width: 350px; height: 350px; }
+  .orb-2 { width: 400px; height: 400px; }
+  .orb-3 { width: 280px; height: 280px; }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — PHONES (≤ 480px)
+═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .nav { padding: 12px 14px; }
+
+  .logo-icon { font-size: 18px; }
+  .logo-text { font-size: 17px; }
+
+  .nav-badge {
+    font-size: 9px;
+    padding: 4px 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .hero {
+    padding: 100px 16px 40px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .hero-sub {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 30px;
+  }
+
+  .coming-soon-chip {
+    font-size: 0.78em;
+    padding: 2px 8px;
+  }
+
+  .phone {
+    width: 170px;
+    border-radius: 26px;
+    padding: 14px 12px;
+  }
+
+  .phone-notif {
+    padding: 8px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .notif-text strong { font-size: 9px; }
+  .notif-text span   { font-size: 8px; }
+
+  .waveform { gap: 2px; height: 26px; }
+  .wave-bar { width: 3px; }
+
+  .values { padding: 0 16px 50px; }
+
+  .value-card {
+    padding: 20px 16px;
+    gap: 14px;
+    border-radius: 14px;
+  }
+
+  .value-emoji { font-size: 24px; }
+  .value-body h3 { font-size: 0.93rem; }
+  .value-body p  { font-size: 0.84rem; }
+
+  .arabic-divider {
+    gap: 10px;
+    margin-bottom: 50px;
+  }
+
+  .arabic-text {
+    font-size: 1rem;
+  }
+
+  .form-section { padding: 0 12px 50px; }
+
+  .form-card {
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+
+  .form-header { margin-bottom: 28px; }
+
+  .form-badge {
+    font-size: 10px;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+  }
+
+  .form-title {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .form-intro {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .field-group { margin-bottom: 28px; }
+
+  .field-label {
+    font-size: 0.88rem;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .field-num {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+  }
+
+  .radio-grid { gap: 8px; }
+
+  .radio-option {
+    padding: 12px 12px;
+    border-radius: 8px;
+  }
+
+  .radio-emoji { font-size: 18px; }
+  .radio-label { font-size: 0.85rem; }
+  .radio-sub   { font-size: 0.72rem; }
+
+  .radio-check {
+    width: 20px; height: 20px;
+    font-size: 10px;
+  }
+
+  .input-wrapper input {
+    font-size: 0.9rem;
+    padding: 14px 14px 14px 42px;
+  }
+
+  .input-icon {
+    left: 14px;
+    font-size: 14px;
+  }
+
+  .cta-btn {
+    padding: 15px 20px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+
+  .form-footer-note { font-size: 0.72rem; }
+
+  .footer {
+    padding: 24px 16px;
+    font-size: 0.76rem;
+  }
+
+  /* Thank You page */
+  #thank-you-page {
+    padding: 100px 16px 50px;
+  }
+
+  .ty-icon-ring {
+    width: 70px; height: 70px;
+    margin-bottom: 18px;
+  }
+
+  .ty-icon { font-size: 28px; }
+
+  .ty-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+  }
+
+  .ty-headline {
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+  }
+
+  .ty-body {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .ty-divider { margin-bottom: 24px; }
+
+  .share-section {
+    padding: 24px 16px;
+    margin-bottom: 30px;
+  }
+
+  .share-intro { font-size: 0.88rem; }
+
+  .share-btn {
+    padding: 11px 18px;
+    font-size: 0.84rem;
+    border-radius: 12px;
+  }
+
+  .ty-arabic {
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .ty-arabic-trans {
+    font-size: 0.74rem;
+  }
+
+  /* Smaller orbs on phone */
+  .orb-1 { width: 250px; height: 250px; }
+  .orb-2 { width: 300px; height: 300px; }
+  .orb-3 { width: 200px; height: 200px; }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — SMALL PHONES (≤ 360px)
+═══════════════════════════════════════════ */
+@media (max-width: 360px) {
+  .hero { padding: 90px 12px 32px; }
+
+  .hero-headline {
+    font-size: 1.4rem;
+  }
+
+  .hero-sub {
+    font-size: 0.85rem;
+  }
+
+  .phone {
+    width: 150px;
+    border-radius: 22px;
+    padding: 12px 10px;
+  }
+
+  .phone-app-icon {
+    width: 36px; height: 36px;
+    font-size: 18px;
+  }
+
+  .form-card {
+    padding: 22px 14px;
+    border-radius: 18px;
+  }
+
+  .form-title { font-size: 1.25rem; }
+
+  .radio-option {
+    padding: 10px 10px;
+  }
+
+  .cta-btn {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+
+  .ty-headline { font-size: 1.3rem; }
+  .ty-arabic   { font-size: 1.05rem; }
+
+  .share-btn {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   TOUCH DEVICE OPTIMIZATIONS
+═══════════════════════════════════════════ */
+@media (hover: none) and (pointer: coarse) {
+  .radio-option {
+    min-height: 52px;
+  }
+
+  .cta-btn {
+    min-height: 52px;
+  }
+
+  .share-btn {
+    min-height: 48px;
+  }
+
+  /* Disable hover transforms on touch */
+  .value-card:hover {
+    transform: none;
+  }
+
+  .cta-btn:hover {
+    transform: none;
+  }
+
+  .share-btn:hover {
+    transform: none;
+  }
 }
